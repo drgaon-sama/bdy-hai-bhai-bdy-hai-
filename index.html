@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#fdf6f7" />
+  <title>A Special Birthday Surprise</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Great Vibes & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="mode-recipient">
+  <!-- Ambient Floating Particles & Hearts Canvas -->
+  <div id="ambient-particles" class="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Global Floating Audio Control -->
+  <div id="music-control-wrapper" class="music-control-wrapper">
+    <button
+      id="bg-music-toggle"
+      class="music-btn"
+      type="button"
+      aria-label="Toggle background music"
+      aria-pressed="false"
+      title="Play or pause background music"
+    >
+      <span class="music-icon" id="music-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+      </span>
+      <span class="music-label" id="music-status-text">Music Off</span>
+    </button>
+    <button
+      id="bg-music-mute"
+      class="music-mute-btn hidden"
+      type="button"
+      aria-label="Mute or unmute background music"
+      title="Mute / Unmute"
+    >
+      <svg id="mute-icon-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Hidden HTML5 Audio Element for Background Music -->
+  <audio id="bg-audio" loop preload="metadata"></audio>
+
+  <!-- Subtle Progress Indicator (Recipient Mode) -->
+  <header class="experience-header" id="experience-header">
+    <div class="progress-dots" role="tablist" aria-label="Birthday experience progress">
+      <span class="progress-dot active" data-step="0" aria-label="Step 1: Gift Box"></span>
+      <span class="progress-dot" data-step="1" aria-label="Step 2: Birthday Cake"></span>
+      <span class="progress-dot" data-step="2" aria-label="Step 3: Surprise Wheel"></span>
+      <span class="progress-dot" data-step="3" aria-label="Step 4: Love Letter"></span>
+      <span class="progress-dot" data-step="4" aria-label="Step 5: Photo Memories"></span>
+      <span class="progress-dot" data-step="5" aria-label="Step 6: Voice Message"></span>
+      <span class="progress-dot" data-step="6" aria-label="Step 7: Final Surprise"></span>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       RECIPIENT EXPERIENCE CONTAINER (7 SEQUENTIAL SECTIONS)
+       ===================================================================== -->
+  <main id="experience-container" class="experience-container">
+    <!-- SECTION 1: THE GIFT BOX -->
+    <section
+      id="section-gift"
+      class="story-section active"
+      data-section-index="0"
+      aria-labelledby="gift-heading"
+    >
+      <div class="section-inner glass-card">
+        <p class="eyebrow-text" id="gift-instruction">A little surprise is waiting for you...</p>
+
+        <div class="gift-stage">
+          <button
+            id="gift-box-btn"
+            class="gift-box-wrapper"
+            type="button"
+            aria-label="Tap to open your birthday gift box"
+          >
+            <div class="gift-box-3d" id="gift-box-3d">
+              <div class="gift-glow"></div>
+              <!-- Lid & Bow -->
+              <div class="gift-lid">
+                <div class="gift-lid-ribbon"></div>
+                <div class="gift-bow">
+                  <span class="bow-loop bow-left"></span>
+                  <span class="bow-loop bow-right"></span>
+                  <span class="bow-knot"></span>
+                </div>
+              </div>
+              <!-- Box Base -->
+              <div class="gift-base">
+                <div class="gift-ribbon-v"></div>
+                <div class="gift-ribbon-h"></div>
+                <div class="gift-tag">For You</div>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Revealed after tapping gift box -->
+        <div id="gift-reveal-content" class="gift-reveal hidden" aria-live="polite">
+          <h1 id="gift-heading" class="script-title">Happy Birthday!</h1>
+          <p id="gift-welcome-text" class="lead-message">
+            Today is all about celebrating the wonderful person you are.
+          </p>
+          <button id="btn-start-experience" class="btn-primary" type="button">
+            <span>Start the Surprise</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: HAPPY BIRTHDAY CAKE -->
+    <section
+      id="section-cake"
+      class="story-section hidden"
+      data-section-index="1"
+      aria-labelledby="cake-heading"
+    >
+      <div class="section-inner glass-card">
+        <h2 id="cake-heading" class="serif-title">Happy Birthday, My Love!</h2>
+        <p class="eyebrow-text" id="cake-instruction">Make a wish and tap the cake to cut a slice</p>
+
+        <div class="cake-stage">
+          <button
+            id="cake-interactive-btn"
+            class="cake-button"
+            type="button"
+            aria-label="Tap the birthday cake to cut a slice"
+          >
+            <!-- Custom Illustrated SVG Birthday Cake with Animated Candles & Separable Slice -->
+            <svg
+              id="birthday-cake-svg"
+              class="birthday-cake-svg"
+              viewBox="0 0 360 320"
+              role="img"
+              aria-label="Illustrated romantic tiered birthday cake with lit candles"
+            >
+              <defs>
+                <linearGradient id="cakePlateGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#f3e5d8" />
+                  <stop offset="50%" stop-color="#fffaf5" />
+                  <stop offset="100%" stop-color="#e8d2be" />
+                </linearGradient>
+                <linearGradient id="cakeBodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#f8cbd2" />
+                  <stop offset="100%" stop-color="#e69aa6" />
+                </linearGradient>
+                <linearGradient id="cakeTopGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#fff9fa" />
+                  <stop offset="100%" stop-color="#fce4e8" />
+                </linearGradient>
+                <linearGradient id="spongeInsideGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#fbe7d0" />
+                  <stop offset="50%" stop-color="#f4c2c9" />
+                  <stop offset="100%" stop-color="#fbe7d0" />
+                </linearGradient>
+                <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fff6b3" stop-opacity="0.9" />
+                  <stop offset="55%" stop-color="#ffb84d" stop-opacity="0.4" />
+                  <stop offset="100%" stop-color="#ff8040" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Cake Stand / Plate -->
+              <ellipse cx="180" cy="272" rx="145" ry="24" fill="#d9bca3" opacity="0.45" />
+              <ellipse cx="180" cy="264" rx="142" ry="22" fill="url(#cakePlateGrad)" stroke="#d4af37" stroke-width="1.5" />
+              <path d="M145 284 L215 284 L205 268 L155 268 Z" fill="#e6ceb8" />
+
+              <!-- Main Cake Body (Left/Back 3/4) -->
+              <g id="cake-main-body">
+                <!-- Bottom base -->
+                <path
+                  d="M72 175 L72 242 C72 258 120 268 180 268 C205 268 228 265 246 261 L180 205 L286 226 C288 221 288 215 288 208 L288 175 Z"
+                  fill="url(#cakeBodyGrad)"
+                />
+                <!-- Exposed Sponge Interior (visible when slice pulls out) -->
+                <polygon points="180,175 180,268 246,261 246,195" fill="url(#spongeInsideGrad)" />
+                <line x1="180" y1="215" x2="246" y2="218" stroke="#d97b8c" stroke-width="4" />
+                <line x1="180" y1="242" x2="246" y2="240" stroke="#d97b8c" stroke-width="4" />
+                <polygon points="180,175 288,195 288,226 180,205" fill="#f7d9be" opacity="0.85" />
+
+                <!-- Cake Top Frosting -->
+                <ellipse cx="180" cy="175" rx="108" ry="34" fill="url(#cakeTopGrad)" stroke="#f2c4cc" stroke-width="1.5" />
+
+                <!-- Decorative Frosting Drips -->
+                <path
+                  d="M72 175 Q82 204 94 185 Q106 212 118 188 Q132 215 146 189 Q162 210 178 190"
+                  fill="none"
+                  stroke="#fff9fa"
+                  stroke-width="10"
+                  stroke-linecap="round"
+                />
+
+                <!-- Gold Pearl Border -->
+                <g fill="#d4af37">
+                  <circle cx="84" cy="248" r="3.5" />
+                  <circle cx="102" cy="255" r="3.5" />
+                  <circle cx="122" cy="260" r="3.5" />
+                  <circle cx="144" cy="263" r="3.5" />
+                  <circle cx="166" cy="265" r="3.5" />
+                </g>
+
+                <!-- Strawberries / Berries on Top -->
+                <g transform="translate(115, 160)">
+                  <ellipse cx="0" cy="4" rx="9" ry="11" fill="#d94e67" />
+                  <path d="M-7 -4 Q0 -10 7 -4 Q0 0 -7 -4" fill="#6b9e78" />
+                </g>
+                <g transform="translate(182, 148)">
+                  <ellipse cx="0" cy="4" rx="9" ry="11" fill="#d94e67" />
+                  <path d="M-7 -4 Q0 -10 7 -4 Q0 0 -7 -4" fill="#6b9e78" />
+                </g>
+              </g>
+
+              <!-- Separable Cake Slice -->
+              <g id="cake-slice-group" class="cake-slice-group">
+                <!-- Slice Side -->
+                <polygon points="180,175 246,195 246,261 180,268" fill="url(#spongeInsideGrad)" />
+                <line x1="180" y1="215" x2="246" y2="218" stroke="#d97b8c" stroke-width="4" />
+                <line x1="180" y1="242" x2="246" y2="240" stroke="#d97b8c" stroke-width="4" />
+                <!-- Slice Outer Curved Crust -->
+                <path d="M246 195 Q275 190 288 175 L288 238 Q275 254 246 261 Z" fill="url(#cakeBodyGrad)" />
+                <!-- Slice Top Frosting -->
+                <path d="M180 175 L288 175 Q275 190 246 195 Z" fill="#fff9fa" stroke="#f2c4cc" stroke-width="1" />
+                <!-- Berry on Slice -->
+                <g transform="translate(245, 174)">
+                  <ellipse cx="0" cy="3" rx="8" ry="9" fill="#d94e67" />
+                  <path d="M-6 -4 Q0 -9 6 -4 Q0 0 -6 -4" fill="#6b9e78" />
+                </g>
+              </g>
+
+              <!-- Candles Group -->
+              <g id="cake-candles">
+                <!-- Candle 1 (Left) -->
+                <g transform="translate(135, 118)">
+                  <rect x="-5" y="18" width="10" height="44" rx="4" fill="#fff" stroke="#e5b8c2" stroke-width="1.2" />
+                  <path d="M-5 28 L5 34 M-5 40 L5 46 M-5 52 L5 58" stroke="#d4af37" stroke-width="2" />
+                  <line x1="0" y1="12" x2="0" y2="18" stroke="#4a3b3c" stroke-width="1.5" />
+                  <circle cx="0" cy="4" r="16" fill="url(#flameGlow)" class="flame-halo" />
+                  <path d="M0 -8 C5 -2 6 6 0 11 C-6 6 -5 -2 0 -8 Z" fill="#ff9f1c" class="candle-flame" />
+                  <path d="M0 -3 C3 1 3 6 0 9 C-3 6 -3 1 0 -3 Z" fill="#fff7cc" class="candle-flame-inner" />
+                </g>
+
+                <!-- Candle 2 (Center) -->
+                <g transform="translate(180, 108)">
+                  <rect x="-5" y="18" width="10" height="46" rx="4" fill="#fff" stroke="#e5b8c2" stroke-width="1.2" />
+                  <path d="M-5 28 L5 34 M-5 40 L5 46 M-5 52 L5 58" stroke="#d4af37" stroke-width="2" />
+                  <line x1="0" y1="12" x2="0" y2="18" stroke="#4a3b3c" stroke-width="1.5" />
+                  <circle cx="0" cy="4" r="18" fill="url(#flameGlow)" class="flame-halo" />
+                  <path d="M0 -9 C6 -2 6 6 0 11 C-6 6 -6 -2 0 -9 Z" fill="#ff9f1c" class="candle-flame" />
+                  <path d="M0 -4 C3 1 3 6 0 9 C-3 6 -3 1 0 -4 Z" fill="#fff7cc" class="candle-flame-inner" />
+                </g>
+
+                <!-- Candle 3 (Right) -->
+                <g transform="translate(224, 118)">
+                  <rect x="-5" y="18" width="10" height="44" rx="4" fill="#fff" stroke="#e5b8c2" stroke-width="1.2" />
+                  <path d="M-5 28 L5 34 M-5 40 L5 46 M-5 52 L5 58" stroke="#d4af37" stroke-width="2" />
+                  <line x1="0" y1="12" x2="0" y2="18" stroke="#4a3b3c" stroke-width="1.5" />
+                  <circle cx="0" cy="4" r="16" fill="url(#flameGlow)" class="flame-halo" />
+                  <path d="M0 -8 C5 -2 6 6 0 11 C-6 6 -5 -2 0 -8 Z" fill="#ff9f1c" class="candle-flame" />
+                  <path d="M0 -3 C3 1 3 6 0 9 C-3 6 -3 1 0 -3 Z" fill="#fff7cc" class="candle-flame-inner" />
+                </g>
+              </g>
+            </svg>
+          </button>
+          <div id="cake-confetti-layer" class="local-confetti-layer" aria-hidden="true"></div>
+        </div>
+
+        <p id="cake-wish-feedback" class="feedback-note hidden" aria-live="polite">
+          Sweetest slice saved just for you!
+        </p>
+
+        <div class="section-actions">
+          <button id="btn-cake-continue" class="btn-primary hidden" type="button">
+            <span>Continue</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SPIN THE SURPRISE WHEEL -->
+    <section
+      id="section-wheel"
+      class="story-section hidden"
+      data-section-index="2"
+      aria-labelledby="wheel-heading"
+    >
+      <div class="section-inner glass-card">
+        <h2 id="wheel-heading" class="serif-title">Spin the Wheel of Surprises</h2>
+        <p class="eyebrow-text">Tap spin to discover a special birthday treat</p>
+
+        <div class="wheel-stage">
+          <!-- Fixed Top Pointer -->
+          <div class="wheel-pointer" aria-hidden="true">
+            <svg viewBox="0 0 40 48" width="36" height="44">
+              <path d="M20 46 L4 12 A16 16 0 1 1 36 12 Z" fill="#d4af37" stroke="#ffffff" stroke-width="2.5" />
+              <circle cx="20" cy="16" r="5" fill="#ffffff" />
+            </svg>
+          </div>
+
+          <!-- Rotating Wheel Container -->
+          <div class="wheel-rim">
+            <svg
+              id="surprise-wheel-svg"
+              class="surprise-wheel-svg"
+              viewBox="0 0 360 360"
+              role="img"
+              aria-label="Five-segment birthday surprise wheel"
+            ></svg>
+            <div class="wheel-center-cap" aria-hidden="true">
+              <span>♥</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-actions wheel-controls">
+          <button id="btn-spin-wheel" class="btn-primary" type="button">
+            <span>Spin the Wheel</span>
+          </button>
+          <button id="btn-wheel-continue" class="btn-secondary hidden" type="button">
+            <span>Continue</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Surprise Result Popup Modal -->
+      <div
+        id="wheel-result-modal"
+        class="modal-overlay hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="wheel-modal-title"
+      >
+        <div class="modal-card glass-card">
+          <span class="modal-badge">Your Birthday Surprise</span>
+          <h3 id="wheel-modal-title" class="serif-title">A Sweet Compliment</h3>
+          <p id="wheel-modal-description" class="modal-body-text">
+            You light up every single room you walk into.
+          </p>
+          <div class="modal-actions">
+            <button id="btn-wheel-modal-continue" class="btn-primary" type="button">
+              <span>Continue</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ROMANTIC LOVE LETTER -->
+    <section
+      id="section-letter"
+      class="story-section hidden"
+      data-section-index="3"
+      aria-labelledby="letter-heading"
+    >
+      <div class="section-inner glass-card letter-section-wrapper">
+        <div id="petals-container" class="petals-layer" aria-hidden="true"></div>
+
+        <p class="eyebrow-text" id="letter-instruction">Tap the wax-sealed envelope to read your letter</p>
+
+        <!-- Interactive Sealed Envelope -->
+        <div class="envelope-stage" id="envelope-stage">
+          <button
+            id="envelope-btn"
+            class="envelope-wrapper"
+            type="button"
+            aria-label="Open romantic birthday letter"
+            aria-expanded="false"
+          >
+            <div class="envelope-body" id="envelope-body">
+              <div class="envelope-back"></div>
+              <div class="envelope-letter-preview">
+                <span>For You...</span>
+              </div>
+              <div class="envelope-flap"></div>
+              <div class="envelope-pocket"></div>
+              <div class="wax-seal" aria-hidden="true">
+                <span>♥</span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Vintage Stationery Letter Card -->
+        <article id="stationery-card" class="stationery-card hidden" aria-live="polite">
+          <div class="stationery-inner">
+            <div class="stationery-ornament" aria-hidden="true">❦</div>
+            <h2 id="letter-heading" class="letter-salutation">My Dearest,</h2>
+            <div id="letter-body-content" class="letter-paragraphs"></div>
+            <p id="letter-signoff" class="letter-signoff">Forever yours</p>
+          </div>
+        </article>
+
+        <div class="section-actions">
+          <button id="btn-letter-continue" class="btn-primary hidden" type="button">
+            <span>Continue</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: PHOTO MEMORIES -->
+    <section
+      id="section-gallery"
+      class="story-section hidden"
+      data-section-index="4"
+      aria-labelledby="gallery-heading"
+    >
+      <div class="section-inner glass-card gallery-card">
+        <h2 id="gallery-heading" class="serif-title">Our Favorite Moments</h2>
+        <p class="eyebrow-text">Tap any Polaroid to view it up close</p>
+
+        <div id="polaroid-grid" class="polaroid-grid" role="list"></div>
+
+        <div class="section-actions">
+          <button id="btn-gallery-continue" class="btn-primary" type="button">
+            <span>Continue</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Lightbox Modal -->
+      <div
+        id="photo-lightbox"
+        class="lightbox-overlay hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Photo memory full view"
+      >
+        <button id="lightbox-close" class="lightbox-close-btn" type="button" aria-label="Close photo view">
+          ✕
+        </button>
+
+        <button id="lightbox-prev" class="lightbox-nav-btn prev" type="button" aria-label="Previous photo">
+          ‹
+        </button>
+
+        <figure class="lightbox-figure">
+          <div class="lightbox-polaroid">
+            <img id="lightbox-img" src="" alt="" />
+            <figcaption id="lightbox-caption" class="lightbox-caption"></figcaption>
+          </div>
+          <span id="lightbox-counter" class="lightbox-counter">1 / 4</span>
+        </figure>
+
+        <button id="lightbox-next" class="lightbox-nav-btn next" type="button" aria-label="Next photo">
+          ›
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 6: VOICE MESSAGE -->
+    <section
+      id="section-voice"
+      class="story-section hidden"
+      data-section-index="5"
+      aria-labelledby="voice-heading"
+    >
+      <div class="section-inner glass-card voice-card">
+        <span class="modal-badge">A Personal Note</span>
+        <h2 id="voice-heading" class="serif-title">There's something I want you to hear...</h2>
+        <p class="eyebrow-text">Put your volume up and press play</p>
+
+        <div class="voice-player-box">
+          <!-- Animated Waveform Bars -->
+          <div id="voice-waveform" class="voice-waveform" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+
+          <!-- Progress Scrubber -->
+          <div class="voice-progress-area">
+            <span id="voice-current-time" class="time-stamp">0:00</span>
+            <input
+              id="voice-progress-bar"
+              class="voice-slider"
+              type="range"
+              min="0"
+              max="100"
+              value="0"
+              step="0.1"
+              aria-label="Voice message playback progress"
+            />
+            <span id="voice-total-time" class="time-stamp">0:00</span>
+          </div>
+
+          <!-- Custom Controls -->
+          <div class="voice-controls">
+            <button
+              id="btn-voice-replay"
+              class="voice-secondary-btn"
+              type="button"
+              aria-label="Replay voice message from beginning"
+              title="Replay"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="1 4 1 10 7 10"></polyline>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+              </svg>
+            </button>
+
+            <button
+              id="btn-voice-play-pause"
+              class="voice-play-btn"
+              type="button"
+              aria-label="Play voice message"
+            >
+              <svg id="voice-icon-play" viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                <polygon points="6 3 20 12 6 21 6 3"></polygon>
+              </svg>
+              <svg id="voice-icon-pause" class="hidden" viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                <rect x="6" y="4" width="4" height="16"></rect>
+                <rect x="14" y="4" width="4" height="16"></rect>
+              </svg>
+            </button>
+          </div>
+
+          <p id="voice-error-msg" class="audio-fallback-msg hidden" role="status"></p>
+          <audio id="voice-audio" preload="metadata"></audio>
+        </div>
+
+        <div class="section-actions">
+          <button id="btn-voice-continue" class="btn-primary" type="button">
+            <span>Continue</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: FINAL BIRTHDAY SURPRISE -->
+    <section
+      id="section-final"
+      class="story-section hidden"
+      data-section-index="6"
+      aria-labelledby="final-heading"
+    >
+      <canvas id="fireworks-canvas" class="fireworks-canvas" aria-hidden="true"></canvas>
+
+      <div class="section-inner glass-card final-card">
+        <div class="final-heart-emblem" aria-hidden="true">
+          <svg viewBox="0 0 120 110" width="92" height="84">
+            <defs>
+              <linearGradient id="finalHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f29bab" />
+                <stop offset="50%" stop-color="#d96b82" />
+                <stop offset="100%" stop-color="#b84a62" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M60 100 C60 100 10 68 10 34 C10 16 24 6 39 6 C49 6 56 12 60 20 C64 12 71 6 81 6 C96 6 110 16 110 34 C110 68 60 100 60 100 Z"
+              fill="url(#finalHeartGrad)"
+            />
+            <path
+              d="M32 22 C24 24 20 31 21 39"
+              fill="none"
+              stroke="#ffffff"
+              stroke-width="3"
+              stroke-linecap="round"
+              opacity="0.6"
+            />
+          </svg>
+        </div>
+
+        <h1 id="final-heading" class="final-headline">HAPPY BIRTHDAY!</h1>
+        <p id="final-message-text" class="final-message">
+          May this new year of your life bring endless joy, gentle mornings, and every dream your heart holds.
+        </p>
+
+        <p id="final-signature" class="final-signature">Made with love.</p>
+
+        <div class="section-actions">
+          <button id="btn-replay-experience" class="btn-secondary" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+            <span>Replay Experience</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       CREATOR MODE DASHBOARD (VISIBLE ONLY AT ?mode=creator)
+       ===================================================================== -->
+  <aside id="creator-dashboard" class="creator-dashboard hidden" aria-label="Birthday Surprise Creator Studio">
+    <div class="creator-topbar">
+      <div class="creator-brand">
+        <span class="creator-badge">Creator Mode</span>
+        <h2>Birthday Surprise Studio</h2>
+      </div>
+      <div class="creator-topbar-actions">
+        <button id="btn-creator-preview" class="btn-secondary btn-sm" type="button">
+          Live Preview Experience
+        </button>
+        <button id="btn-creator-export-js" class="btn-primary btn-sm" type="button">
+          Download birthday-config.js
+        </button>
+        <button id="btn-creator-export-json" class="btn-secondary btn-sm" type="button">
+          Export JSON
+        </button>
+      </div>
+    </div>
+
+    <div class="creator-notice-banner" role="note">
+      <strong>GitHub Pages Static Hosting Note:</strong> Because GitHub Pages hosts static files without a backend server, edits made here update your live browser preview immediately. To publish your changes permanently, download <code>birthday-config.js</code> (or JSON), replace the file in your repository, and commit/push to GitHub.
+    </div>
+
+    <div class="creator-grid">
+      <!-- Column 1: Core Details & Letter -->
+      <div class="creator-panel">
+        <h3>1. Recipient & Greeting Details</h3>
+        <label class="field-group">
+          <span>Recipient Name</span>
+          <input type="text" id="cfg-recipientName" placeholder="e.g., Sophia" />
+        </label>
+
+        <label class="field-group">
+          <span>Gift Box Instruction</span>
+          <input type="text" id="cfg-giftInstruction" />
+        </label>
+
+        <label class="field-group">
+          <span>Gift Box Reveal Title</span>
+          <input type="text" id="cfg-welcomeTitle" />
+        </label>
+
+        <label class="field-group">
+          <span>Welcome Message</span>
+          <textarea id="cfg-welcomeMessage" rows="3"></textarea>
+        </label>
+
+        <label class="field-group">
+          <span>Birthday Cake Headline (use {NAME} placeholder)</span>
+          <input type="text" id="cfg-birthdayMessage" />
+        </label>
+
+        <h3>2. Romantic Love Letter</h3>
+        <label class="field-group">
+          <span>Letter Salutation / Heading</span>
+          <input type="text" id="cfg-letterHeading" />
+        </label>
+
+        <label class="field-group">
+          <span>Letter Body (separate paragraphs with a blank line)</span>
+          <textarea id="cfg-letterBody" rows="7"></textarea>
+        </label>
+
+        <label class="field-group">
+          <span>Letter Sign-off</span>
+          <input type="text" id="cfg-letterSignoff" />
+        </label>
+      </div>
+
+      <!-- Column 2: Wheel Surprises & Final Finale -->
+      <div class="creator-panel">
+        <h3>3. Surprise Wheel (5 Segments)</h3>
+        <div id="cfg-wheel-list" class="creator-repeater"></div>
+
+        <h3>4. Final Birthday Screen</h3>
+        <label class="field-group">
+          <span>Final Headline (use {NAME} placeholder)</span>
+          <input type="text" id="cfg-finalHeadline" />
+        </label>
+
+        <label class="field-group">
+          <span>Final Romantic Message</span>
+          <textarea id="cfg-finalMessage" rows="4"></textarea>
+        </label>
+
+        <label class="field-group">
+          <span>Signature</span>
+          <input type="text" id="cfg-signature" />
+        </label>
+      </div>
+
+      <!-- Column 3: Photos & Local Audio Files -->
+      <div class="creator-panel">
+        <h3>5. Photo Memories (Local Assets)</h3>
+        <p class="helper-text">
+          Place images inside <code>assets/images/photos/</code> and enter their filenames below (e.g. <code>photo-1.jpg</code>).
+        </p>
+        <div id="cfg-photos-list" class="creator-repeater"></div>
+        <button id="btn-add-photo" class="btn-secondary btn-sm" type="button">+ Add Photo Entry</button>
+
+        <h3>6. Local Audio Files</h3>
+        <p class="helper-text">
+          Place MP3 files inside <code>assets/audio/</code> and specify the filenames below.
+        </p>
+        <label class="field-group">
+          <span>Background Music Filename</span>
+          <input type="text" id="cfg-backgroundMusic" placeholder="background-music.mp3" />
+        </label>
+
+        <label class="field-group">
+          <span>Voice Note Filename</span>
+          <input type="text" id="cfg-voiceNote" placeholder="voice-note.mp3" />
+        </label>
+
+        <div class="creator-footer-tools">
+          <button id="btn-creator-reset" class="btn-text-danger" type="button">
+            Reset to Default Config
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Floating Return to Editor Pill when Previewing from Creator Mode -->
+  <button id="btn-return-creator" class="return-creator-pill hidden" type="button">
+    ← Back to Creator Editor
+  </button>
+
+  <!-- Scripts (Configuration loaded first, followed by modular ES6 scripts) -->
+  <script src="birthday-config.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
