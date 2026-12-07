@@ -1,0 +1,81 @@
+/* ==========================================================================
+   ROMANTIC BIRTHDAY EXPERIENCE — RESPONSIVE BREAKPOINTS (MOBILE-FIRST)
+   ========================================================================== */
+
+/* Small Phones (<= 420px) */
+@media (max-width: 420px) {
+  .experience-container {
+    padding: 68px 12px 28px;
+  }
+
+  .glass-card {
+    padding: 28px 18px;
+    border-radius: 22px;
+  }
+
+  .music-control-wrapper {
+    top: 12px;
+    right: 12px;
+  }
+
+  .music-label {
+    display: none;
+  }
+
+  .experience-header {
+    top: 16px;
+    left: 14px;
+    transform: none;
+  }
+
+  .progress-dots {
+    gap: 6px;
+    padding: 6px 10px;
+  }
+
+  .polaroid-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .stationery-card {
+    padding: 18px 14px;
+  }
+
+  .stationery-inner {
+    padding: 16px 14px;
+  }
+
+  .lightbox-nav-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 1.4rem;
+  }
+
+  .lightbox-nav-btn.prev {
+    left: 8px;
+  }
+
+  .lightbox-nav-btn.next {
+    right: 8px;
+  }
+}
+
+/* Tablets (<= 960px) */
+@media (max-width: 960px) {
+  .creator-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Desktop & Large Screens (>= 768px) */
+@media (min-width: 768px) {
+  .glass-card {
+    padding: 46px 42px;
+  }
+
+  .polaroid-grid {
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+    gap: 26px;
+  }
+}

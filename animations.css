@@ -1,0 +1,290 @@
+/* ==========================================================================
+   ROMANTIC BIRTHDAY EXPERIENCE — MOTION & KEYFRAME ANIMATIONS
+   ========================================================================== */
+
+/* Section Transitions */
+.story-section.entering {
+  animation: sectionFadeIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.story-section.leaving {
+  animation: sectionFadeOut 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes sectionFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sectionFadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.98);
+  }
+}
+
+/* Ambient Floating Hearts & Sparkles */
+@keyframes floatUpSlow {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-110vh) translateX(24px) rotate(18deg) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* Gift Box Idle Pulse & Opening Animation */
+.gift-box-wrapper:not(.is-opened) .gift-box-3d {
+  animation: giftFloat 3.2s ease-in-out infinite;
+}
+
+@keyframes giftFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1.5deg);
+  }
+}
+
+.gift-box-wrapper.is-opening .gift-box-3d {
+  animation: giftShake 0.45s ease-in-out;
+}
+
+@keyframes giftShake {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-5deg) scale(1.03);
+  }
+  50% {
+    transform: rotate(5deg) scale(1.05);
+  }
+  75% {
+    transform: rotate(-3deg);
+  }
+}
+
+.gift-box-wrapper.is-opened .gift-lid {
+  animation: lidPopOff 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes lidPopOff {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  45% {
+    transform: translateY(-54px) translateX(26px) rotate(28deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-30px) translateX(68px) rotate(68deg);
+    opacity: 0;
+  }
+}
+
+.gift-reveal.reveal-animate {
+  animation: revealRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes revealRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Realistic Candle Flames */
+.candle-flame {
+  transform-origin: center bottom;
+  animation: flameFlicker 1.4s ease-in-out infinite alternate;
+}
+
+.candle-flame-inner {
+  transform-origin: center bottom;
+  animation: flameFlicker 1.1s ease-in-out infinite alternate-reverse;
+}
+
+.flame-halo {
+  animation: haloPulse 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes flameFlicker {
+  0% {
+    transform: scale(1, 1) skewX(-2deg);
+  }
+  50% {
+    transform: scale(0.94, 1.07) skewX(2deg);
+  }
+  100% {
+    transform: scale(1.04, 0.96) skewX(-1deg);
+  }
+}
+
+@keyframes haloPulse {
+  from {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 0.95;
+    transform: scale(1.12);
+  }
+}
+
+/* Cake Slice Separation */
+.cake-slice-group {
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.birthday-cake-svg.is-cut .cake-slice-group {
+  transform: translate(34px, 16px);
+}
+
+/* Confetti Piece */
+.confetti-piece {
+  position: absolute;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  animation: confettiDrop 2.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes confettiDrop {
+  0% {
+    opacity: 1;
+    transform: translateY(-10px) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(260px) rotate(540deg);
+  }
+}
+
+/* Envelope Opening & Floating Petals */
+.envelope-wrapper.is-open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope-wrapper.is-open .wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+}
+
+.envelope-wrapper.is-open .envelope-letter-preview {
+  transform: translateY(-48px);
+}
+
+.petal-flake {
+  position: absolute;
+  top: -20px;
+  width: 14px;
+  height: 18px;
+  background: radial-gradient(circle at 30% 30%, #ffd6df, #e88ca0);
+  border-radius: 60% 40% 60% 40%;
+  opacity: 0.7;
+  animation: petalDrift linear infinite;
+}
+
+@keyframes petalDrift {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(480px) translateX(40px) rotate(260deg);
+    opacity: 0;
+  }
+}
+
+/* Voice Waveform Active Bars */
+.voice-waveform.is-playing span {
+  animation: waveBounce 0.9s ease-in-out infinite alternate;
+}
+
+.voice-waveform.is-playing span:nth-child(odd) {
+  animation-duration: 0.65s;
+}
+
+.voice-waveform.is-playing span:nth-child(3n) {
+  animation-duration: 1.05s;
+}
+
+.voice-waveform.is-playing span:nth-child(4n) {
+  animation-delay: 0.2s;
+}
+
+@keyframes waveBounce {
+  0% {
+    height: 10px;
+  }
+  100% {
+    height: 46px;
+  }
+}
+
+/* Final Heart Pulse */
+.final-heart-emblem {
+  animation: heartBeat 2.2s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.1);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.07);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
